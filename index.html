@@ -2,7 +2,13 @@
 <html lang="zh-CN" data-lang="zh">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#160303">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Junk Drawer">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>精品杂物抽屉选秀大赛 · Jingping Sliding Tray of Refuse Drafting Game</title>
 <meta name="description" content="The Magnificent and Honorable Jingping Sliding Tray of Refuse Drafting Game — official rules. 8 persons, 16 wrapped packages, 2 drafting rounds, 1 host.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='none' stroke='%23c8161d' stroke-width='5'/%3E%3Cpath fill='%23c8161d' d='M32 12l5.6 17.3h18.2L41.1 40l5.6 17.3L32 46.6 17.3 57.3 22.9 40 8.2 29.3h18.2z'/%3E%3C/svg%3E">
@@ -538,6 +544,162 @@ ol.lotto li .g{font-size:17px;width:1em;text-align:center;color:var(--ink-2)}
 ol.lotto li .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lotto-check{color:var(--jade);margin:8px 0 0}
 
+/* ===================== v2 MOBILE LAYER ===================== */
+main{overflow-x:clip}
+@media (hover:none),(max-width:900px){body{background-attachment:scroll,scroll}}
+/* 1. notch / home bar */
+.topbar{padding-top:max(8px,env(safe-area-inset-top));padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.overlay{padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.modal{padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+footer.colophon{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+/* 2. phone top bar */
+@media (max-width:560px){
+  .topbar{flex-wrap:nowrap;gap:6px;padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+  .brand span{display:none}
+  .tb-right{width:auto !important;justify-content:flex-end;gap:4px}
+  .langs button{padding:7px 8px;font-size:15px}
+  .langs button[data-l="zh"]{font-size:13px}
+  .langs button.lang-secret{min-width:36px;min-height:36px;padding:0;font-size:12px}
+  .tocbtn{width:40px;height:34px;padding:0;font-size:20px;line-height:1}
+  .tocbtn>span{display:none !important}
+  .tocbtn::before{content:"☰"}
+  .toc{left:8px;right:8px;top:calc(var(--tbh,52px) + 4px);min-width:0;max-width:none;max-height:calc(100vh - var(--tbh,52px) - 24px);overflow:auto;-webkit-overflow-scrolling:touch}
+  .toc a{padding:11px 16px;font-size:20px}
+  html[data-lang="zh"] .toc a{font-size:16px}
+}
+/* 3. wider page, less clutter */
+@media (max-width:560px){
+  main{padding:14px 8px calc(60px + env(safe-area-inset-bottom));gap:22px}
+  .sheet{padding:34px 16px 56px}
+  .sheet::before{display:none}
+  .hero{margin:6px -8px 18px}
+  .tt{font-size:16px}
+  .tt-row{flex-wrap:wrap;white-space:normal;row-gap:0;padding:0 10px}
+  .tt-mosaic{height:5px;margin:3px 0}
+  html[data-lang="zh"] .tt-ticker .run{font-size:14px}
+}
+/* 4. tap-to-enlarge */
+.zoomable{position:relative;cursor:zoom-in}
+.zoomable:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.zwrap{position:relative;display:block}
+.zoom-badge{position:absolute;right:6px;top:6px;z-index:4;background:rgba(18,3,3,.84);color:#ffe9a8;font-family:var(--f-type);font-size:11px;letter-spacing:.03em;line-height:1.2;padding:3px 8px;border-radius:10px;pointer-events:none;white-space:nowrap}
+html[data-lang="zh"] .zoom-badge{font-family:var(--f-zh-hei);font-size:11.5px}
+.zwrap .zoom-badge,.token-row .zoom-badge{font-size:0;padding:4px 6px}
+.zwrap .zoom-badge span,.token-row .zoom-badge span{display:none !important}
+.zwrap .zoom-badge::before,.token-row .zoom-badge::before{content:"⤢";font-size:12px}
+@media (hover:hover) and (min-width:761px){.zoom-badge{display:none}}
+body.lb-open{overflow:hidden}
+.lb{position:fixed;inset:0;z-index:130;background:#0c0202;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.lb-bar{display:flex;align-items:center;gap:10px;padding:8px 10px 6px 14px}
+.lb-cap{flex:1;min-width:0;font-family:var(--f-type);font-size:13px;line-height:1.3;color:#f4e4bd}
+.lb-cap b{color:var(--gold);font-weight:400;margin-right:.4em}
+html[data-lang="zh"] .lb-cap,html[data-lang="zh"] .lb-hint{font-family:var(--f-zh-hei)}
+.lb-x{appearance:none;border:1px solid #7a2a2a;background:transparent;color:#fff;font-size:20px;width:44px;height:44px;border-radius:50%;cursor:pointer;flex:none}
+.lb-stage{flex:1;position:relative;overflow:hidden;touch-action:none;background:radial-gradient(ellipse at center,#2a0909,#120303)}
+.lb-content{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;background:#f3ebd7;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.lb-content .diagram{border:0}
+.lb-tools{display:flex;align-items:center;gap:8px;padding:8px 12px}
+.lb-b{appearance:none;width:44px;height:44px;border-radius:50%;border:1px solid #7a2a2a;background:#1d0606;color:#ffe9a8;font-size:20px;line-height:1;cursor:pointer;flex:none}
+.lb-hint{font-family:var(--f-type);font-size:11.5px;line-height:1.3;color:#cdb98d;margin-left:4px}
+/* 5 + 6. phone versions of the two big diagrams */
+.snake-m,.flow-m{display:none}
+@media (max-width:640px){
+  .wide-only{display:none !important}
+  .snake-m,.flow-m{display:block}
+}
+.snake-m .sm-round{border:1.5px dashed #1d1914;border-radius:6px;background:rgba(255,255,255,.45);padding:8px 10px 12px;transition:background .2s,border-color .2s}
+.snake-m .sm-round.on{border-color:var(--red);background:rgba(200,22,29,.08)}
+.sm-h{font-family:var(--f-en-head);font-weight:700;font-size:13px;line-height:1.25;color:var(--red);letter-spacing:.02em;text-transform:uppercase;margin-bottom:8px}
+html[data-lang="zh"] .sm-h{font-family:var(--f-zh-title);text-transform:none;font-size:14px}
+.sm-row{display:flex;align-items:center;gap:8px}
+.sm-src{display:flex;flex-direction:column;align-items:center;width:52px;flex:none;color:#1d1914;text-align:center}
+.sm-src svg{width:32px;height:32px}
+.sm-src small{font-size:9.5px;line-height:1.15;color:var(--ink-2);font-family:var(--f-en-head)}
+html[data-lang="zh"] .sm-src small{font-family:var(--f-zh-hei)}
+.sm-chips{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px}
+.sm-chip{position:relative;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border:2.5px solid #1d1914;border-radius:50%;background:#fffaf0;font-family:var(--f-tt);font-size:22px;line-height:1;transition:background .2s,color .2s,transform .2s}
+.sm-cell{position:relative;display:flex;justify-content:center;width:100%}
+.sm-cell::after{content:"→";position:absolute;right:-3px;top:50%;transform:translate(50%,-50%);font-family:var(--f-en-body);font-size:14px;color:#1d1914}
+.sm-cell:nth-child(4n)::after,.sm-cell:last-child::after{content:none}
+.sm-chip.done{background:var(--gold)}
+.sm-chip.on{background:var(--red);color:#fff;border-color:var(--red-2);transform:scale(1.15)}
+.sm-step{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0;padding:8px 12px;border-radius:22px;background:#1d1914;color:#f2c230;font-family:var(--f-en-head);font-weight:700;font-size:12px;line-height:1.25;text-align:center;text-transform:uppercase;position:relative}
+html[data-lang="zh"] .sm-step{font-family:var(--f-zh-title);text-transform:none;font-size:13px}
+.sm-step svg{width:20px;height:20px;flex:none;color:#f2c230}
+.sm-step::before,.sm-step::after{content:"";position:absolute;left:50%;width:2px;height:12px;margin-left:-1px;background:var(--red)}
+.sm-step::before{top:-12px}.sm-step::after{bottom:-12px}
+.sm-step.on{background:var(--red);color:#fff}.sm-step.on svg{color:#fff}
+.sm-full,.fm-full{display:block;margin:14px auto 0}
+.flow-m{margin:14px 0 6px}
+.flow-m .fn{font-size:13px;padding:8px 10px}
+html[data-lang="zh"] .flow-m .fn{font-size:14px}
+.flow-m .fn small{font-size:11.5px}
+html[data-lang="zh"] .flow-m .fn small{font-size:12px}
+.fm-a{height:22px;position:relative}
+.fm-a::before{content:"";position:absolute;left:50%;top:0;bottom:7px;width:2.5px;margin-left:-1px;background:#1d1914}
+.fm-a::after{content:"";position:absolute;left:50%;bottom:0;margin-left:-6px;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid #1d1914}
+.fm-a.r{height:auto;width:22px}
+.fm-a.r::before{left:2px;right:8px;top:50%;bottom:auto;height:2.5px;width:auto;margin:-1px 0 0}
+.fm-a.r::after{left:auto;right:0;top:50%;bottom:auto;margin:-6px 0 0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:8px solid #1d1914;border-right:0}
+.fm-a.lit::before{background:var(--red)}
+.fm-a.lit::after{border-top-color:var(--red)}
+.fm-a.r.lit::after{border-top-color:transparent;border-left-color:var(--red)}
+.fm-branch{border-left:3px solid rgba(29,25,20,.22);padding-left:10px;margin:2px 0 6px 6px}
+.fm-pair{display:grid;grid-template-columns:1fr 22px 1.3fr;align-items:stretch;margin-top:8px}
+.fm-pair .fn{display:flex;flex-direction:column;justify-content:center}
+.fm-notes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.flow-m .fm-notes .fn{font-size:11.5px}
+/* 7. sign rows as readable lists */
+@media (max-width:560px){
+  .prohib,.prohib.p4{grid-template-columns:1fr 1fr;gap:8px 10px;max-width:none}
+  .prohib div{display:flex;align-items:center;gap:8px;text-align:left;font-size:13px;line-height:1.2}
+  html[data-lang="zh"] .prohib div{font-size:14px}
+  .prohib svg{width:44px;max-width:44px;flex:none;margin:0}
+}
+/* 8. cover + seals */
+@media (max-width:560px){
+  .docmeta .stamp{font-size:22px !important}
+  .signoff{min-height:128px}
+  .signoff .seal{width:116px !important;height:116px !important;right:0 !important;top:0 !important}
+  .stats{font-size:13px}
+  html[data-lang="zh"] .stats{font-size:15px}
+  .stats span{padding:0 8px}
+  .title{line-height:1.12}
+}
+/* 9. finger-sized controls; 16px inputs stop iPhone auto-zoom */
+@media (max-width:760px),(hover:none){
+  .btn{min-height:44px}
+  .btn.sm{min-height:40px}
+  label.chk{padding:10px 0}
+  label.chk input{width:24px;height:24px}
+  details.faq summary{min-height:48px;display:flex;align-items:center}
+  .tk-pname,.tk-gname,.names input,.tk-field select{font-size:16px}
+  .tk-blk input{width:20px;height:20px}
+  .ph{min-height:96px}
+}
+/* 10. gift tracker on phones */
+.tk-lbl{display:none}
+@media (max-width:640px){
+  .tk-ledger-wrap{overflow:visible}
+  table.tk-ledger{min-width:0;border:0;background:none}
+  .tk-ledger thead{display:none}
+  .tk-ledger,.tk-ledger tbody{display:block}
+  .tk-ledger tr{display:block;border:2px solid var(--ink);margin:0 0 10px;background:rgba(255,255,255,.55)}
+  .tk-ledger tr.locked{background:rgba(200,22,29,.07)}
+  .tk-ledger tr.locked td{background:transparent}
+  .tk-ledger td{display:flex;gap:10px;border:0;padding:4px 10px;align-items:baseline}
+  .tk-ledger td:first-child{font-weight:700;padding:7px 10px;border-bottom:1px solid rgba(0,0,0,.2)}
+  .tk-lbl{display:inline-block;min-width:92px;flex:none;font-size:12px;color:var(--ink-2);font-weight:400}
+  #tkActs .btn,.tk-steal .ctrls .btn,.tk-between .ctrls .btn{flex:1 1 auto}
+}
+/* 11. timer in portrait */
+@media (max-width:560px){
+  .overlay .o-seal{display:none}
+  .overlay .o-k{font-size:18px}
+  .overlay .o-btns .btn{min-width:44%}
+}
+@media print{.lb,.zoom-badge,.snake-m,.flow-m{display:none !important}.wide-only{display:block !important}}
+
 /* reduced motion */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}html{scroll-behavior:auto}.tt-ticker .run{padding-left:0}}
 
@@ -637,7 +799,7 @@ ol.lotto li .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-
       </span>
       <button type="button" class="lang-secret" data-l="en" aria-pressed="false" aria-label="Real English">★</button>
     </div>
-    <button type="button" class="tocbtn" id="tocbtn" aria-expanded="false" aria-controls="toc"><span class="zh">目录</span><span class="en">INDEX</span><span class="cx">CATALOG</span></button>
+    <button type="button" class="tocbtn" id="tocbtn" aria-expanded="false" aria-controls="toc" aria-label="Index / 目录"><span class="zh">目录</span><span class="en">INDEX</span><span class="cx">CATALOG</span></button>
   </div>
 </header>
 <nav class="toc" id="toc" aria-label="Contents">
@@ -2074,6 +2236,165 @@ D.addEventListener('jp-lotto',function(e){
 
 if(S.sealBroken){var sv=$('#secret .sealed-view');if(sv)sv.classList.add('torn');var sc=$('#secret');if(sc)sc.classList.add('open');}
 renderAll();
+})();
+</script>
+<script>
+/* ===================== MOBILE / TOUCH LAYER (v2) ===================== */
+(function(){
+'use strict';
+var D=document,H=D.documentElement;
+function $(s,r){return (r||D).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||D).querySelectorAll(s));}
+function tri(o){return '<span class="zh">'+o.zh+'</span><span class="en">'+o.en+'</span><span class="cx">'+o.cx+'</span>';}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function triFrom(nodes){var o={zh:'',en:'',cx:''};nodes.forEach(function(t){['zh','en','cx'].forEach(function(l){if(t.classList&&t.classList.contains(l))o[l]=esc(t.textContent.trim());});});return o;}
+
+/* ---------- top bar height (index panel sits right under it) ---------- */
+var tb=$('.topbar');
+function setTB(){if(tb)H.style.setProperty('--tbh',Math.round(tb.getBoundingClientRect().height)+'px');}
+setTB();window.addEventListener('resize',setTB);window.addEventListener('orientationchange',function(){setTimeout(setTB,250);});
+
+/* =====================================================================
+   LIGHTBOX: tap a picture -> full screen, pinch / double-tap / buttons to zoom, drag to pan, swipe down to close
+   ===================================================================== */
+var LB=D.createElement('div');LB.className='lb';LB.setAttribute('role','dialog');LB.setAttribute('aria-modal','true');LB.hidden=true;
+LB.innerHTML='<div class="lb-bar"><div class="lb-cap"></div><button type="button" class="lb-x" aria-label="Close">✕</button></div>'+
+  '<div class="lb-stage"><div class="lb-content"></div></div>'+
+  '<div class="lb-tools"><button type="button" class="lb-b" data-z="out" aria-label="Zoom out">−</button><button type="button" class="lb-b" data-z="fit" aria-label="Fit to screen">⤢</button><button type="button" class="lb-b" data-z="in" aria-label="Zoom in">+</button>'+
+  '<span class="lb-hint">'+tri({zh:'双指缩放 · 双击放大 · 拖动查看 · 下滑关闭',en:'Pinch or double-tap to zoom · drag to move · swipe down to close',cx:'Two finger pinch · double tap make big · drag for look · swipe down for close'})+'</span></div>';
+D.body.appendChild(LB);
+var stage=$('.lb-stage',LB),content=$('.lb-content',LB),cap=$('.lb-cap',LB);
+var Z={s:1,fit:1,x:0,y:0,w:1,h:1},lastFocus=null;
+function apply(dy){content.style.transform='translate('+Z.x+'px,'+(Z.y+(dy||0))+'px) scale('+Z.s+')';}
+function clamp(){var sw=stage.clientWidth,sh=stage.clientHeight,cw=Z.w*Z.s,ch=Z.h*Z.s;
+  Z.x=cw<=sw?(sw-cw)/2:Math.min(0,Math.max(sw-cw,Z.x));
+  Z.y=ch<=sh?(sh-ch)/2:Math.min(0,Math.max(sh-ch,Z.y));}
+function fit(){var sw=stage.clientWidth||Z.w,sh=stage.clientHeight||Z.h;Z.fit=Math.min(sw/Z.w,sh/Z.h)||1;Z.s=Z.fit;clamp();apply();}
+function zoomAt(ns,px,py){ns=Math.max(Z.fit,Math.min(Z.fit*6,ns));var k=ns/Z.s;Z.x=px-(px-Z.x)*k;Z.y=py-(py-Z.y)*k;Z.s=ns;clamp();apply();}
+function openLB(src,w,capHTML){
+  var c=src.cloneNode(true);
+  c.removeAttribute('id');$$('[id]',c).forEach(function(e){e.removeAttribute('id');});
+  if(c.classList){c.classList.remove('wide-only','zoomable','zwrap');}
+  $$('.zoom-badge',c).forEach(function(e){e.parentNode.removeChild(e);});
+  c.removeAttribute('tabindex');
+  c.style.width=w+'px';c.style.maxWidth='none';c.style.minWidth='0';c.style.margin='0';c.style.display='block';
+  content.innerHTML='';content.appendChild(c);content.style.width=w+'px';
+  cap.innerHTML=capHTML||'';
+  lastFocus=D.activeElement;LB.hidden=false;LB.style.opacity='';D.body.classList.add('lb-open');
+  requestAnimationFrame(function(){Z.w=w;Z.h=c.getBoundingClientRect().height||c.offsetHeight||w*0.6;fit();try{$('.lb-x',LB).focus({preventScroll:true});}catch(e){}});
+}
+function closeLB(){LB.hidden=true;D.body.classList.remove('lb-open');content.innerHTML='';if(lastFocus&&lastFocus.focus){try{lastFocus.focus({preventScroll:true});}catch(e){}}}
+$('.lb-x',LB).addEventListener('click',closeLB);
+D.addEventListener('keydown',function(e){if(LB.hidden)return;if(e.key==='Escape')closeLB();else if(e.key==='+'||e.key==='=')zoomAt(Z.s*1.4,stage.clientWidth/2,stage.clientHeight/2);else if(e.key==='-')zoomAt(Z.s/1.4,stage.clientWidth/2,stage.clientHeight/2);});
+$$('.lb-b',LB).forEach(function(b){b.addEventListener('click',function(){var z=b.getAttribute('data-z');if(z==='fit')fit();else zoomAt(Z.s*(z==='in'?1.6:1/1.6),stage.clientWidth/2,stage.clientHeight/2);});});
+window.addEventListener('resize',function(){if(!LB.hidden)fit();});
+var PT={},pinch=null,drag=null,lastTap=0;
+function pt(e){var r=stage.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
+stage.addEventListener('pointerdown',function(e){try{stage.setPointerCapture(e.pointerId);}catch(x){}PT[e.pointerId]=pt(e);var ids=Object.keys(PT);
+  if(ids.length===2){var a=PT[ids[0]],b=PT[ids[1]];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1,s:Z.s};drag=null;}
+  else if(ids.length===1){drag={x:PT[ids[0]].x,y:PT[ids[0]].y,zx:Z.x,zy:Z.y,moved:false};}});
+stage.addEventListener('pointermove',function(e){if(!PT[e.pointerId])return;PT[e.pointerId]=pt(e);var ids=Object.keys(PT);
+  if(pinch&&ids.length>=2){var a=PT[ids[0]],b=PT[ids[1]];zoomAt(pinch.s*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d,(a.x+b.x)/2,(a.y+b.y)/2);}
+  else if(drag){var p=PT[ids[0]],dx=p.x-drag.x,dy=p.y-drag.y;if(Math.abs(dx)+Math.abs(dy)>6)drag.moved=true;
+    if(Z.s>Z.fit*1.02){Z.x=drag.zx+dx;Z.y=drag.zy+dy;clamp();apply();}
+    else{var d=Math.max(0,dy);apply(d);LB.style.opacity=String(Math.max(.35,1-d/420));}}});
+function up(e){var p=PT[e.pointerId];delete PT[e.pointerId];
+  if(pinch){if(Object.keys(PT).length<2){pinch=null;var ids=Object.keys(PT);if(ids.length===1){var q=PT[ids[0]];drag={x:q.x,y:q.y,zx:Z.x,zy:Z.y,moved:true};}}return;}
+  if(drag&&p){var dy=p.y-drag.y;LB.style.opacity='';
+    if(Z.s<=Z.fit*1.02&&dy>110){drag=null;closeLB();return;}
+    if(!drag.moved){var now=Date.now();if(now-lastTap<320){lastTap=0;if(Z.s>Z.fit*1.3)fit();else zoomAt(Z.fit*2.6,p.x,p.y);}else lastTap=now;}
+    else if(Z.s<=Z.fit*1.02)apply();}
+  drag=null;}
+stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+stage.addEventListener('wheel',function(e){e.preventDefault();var p=pt(e);zoomAt(Z.s*(e.deltaY<0?1.15:1/1.15),p.x,p.y);},{passive:false});
+
+/* ---------- make pictures tappable ---------- */
+var BADGE={zh:'点击放大',en:'Tap to enlarge',cx:'Touch for make big'};
+function capFC(){var r=$('#ruling'),n=r&&r.nextElementSibling;return n&&n.tagName==='FIGCAPTION'?n.innerHTML:'';}
+function capOf(el){if(el&&el.classList&&el.classList.contains('flow-scroll'))return capFC();var f=el.closest?el.closest('figure'):null,fc=f&&f.querySelector('figcaption');return fc?fc.innerHTML:'';}
+function makeZoom(el,w,src){
+  if(!el)return;el.classList.add('zoomable');el.setAttribute('tabindex','0');
+  var b=D.createElement('span');b.className='zoom-badge';b.setAttribute('aria-hidden','true');b.innerHTML='⤢ '+tri(BADGE);el.appendChild(b);
+  function go(){openLB(src||el,w,capOf(el));}
+  el.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('button,a,input,select,label,summary'))return;go();});
+  el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+}
+function wrap(node){if(!node)return null;var s=D.createElement('span');s.className='zwrap';node.parentNode.insertBefore(s,node);s.appendChild(node);return s;}
+makeZoom($('.hero'),800);
+var r1fig=$('#round1 .two-col figure');if(r1fig)makeZoom(r1fig,600,r1fig.querySelector('svg'));
+makeZoom($('#round2 figure .diagram'),900);
+makeZoom($('#ceremony .two-col figure .diagram'),600);
+var gp=$('.govpkg svg');if(gp)makeZoom(wrap(gp),420,gp);
+$$('.token-row figure').forEach(function(f){var s=f.querySelector('svg');if(s)makeZoom(f,320,s);});
+
+/* =====================================================================
+   PHONE PLAY-ORDER DIAGRAM (stacked) — mirrors the wide SVG's highlights
+   ===================================================================== */
+var SN=$('#snake');
+if(SN){
+  var dia=SN.closest('.diagram');dia.classList.add('wide-only');makeZoom(dia,900);
+  var ORD=[[1,2,3,4,5,6,7,8],[8,7,6,5,4,3,2,1],[1,2,3,4,5,6,7,8]],LY=[36,248,460],CY=[128,340,552],IC=['i-bag','i-table','i-swords'];
+  var h='<div class="snake-m">';
+  for(var r=0;r<3;r++){
+    h+='<div class="sm-round" data-band="band'+r+'"><div class="sm-h">'+tri(triFrom($$('g.lbl text[y="'+LY[r]+'"]',SN)))+'</div><div class="sm-row">'+
+       '<span class="sm-src"><svg aria-hidden="true"><use href="#'+IC[r]+'"/></svg><small>'+tri(triFrom($$('text[y="'+CY[r]+'"]',SN)))+'</small></span><div class="sm-chips">';
+    ORD[r].forEach(function(p){h+='<span class="sm-cell"><span class="sm-chip" data-id="sn'+r+'-'+p+'">'+p+'</span></span>';});
+    h+='</div></div></div>';
+    if(r<2){var bx=$('#sbox'+r);h+='<div class="sm-step" data-box="sbox'+r+'"><svg aria-hidden="true"><use href="#i-gift"/></svg><span>'+tri(triFrom(bx?$$('text',bx):[]))+'</span><svg aria-hidden="true"><use href="#i-mic"/></svg></div>';}
+  }
+  h+='<button type="button" class="btn sm sm-full">'+tri({zh:'⤢ 查看完整示意图',en:'⤢ View the full diagram',cx:'⤢ Look the whole picture'})+'</button></div>';
+  dia.insertAdjacentHTML('afterend',h);
+  var SM=dia.nextElementSibling;
+  $('.sm-full',SM).addEventListener('click',function(){openLB(dia,900,capOf(dia));});
+  var syncS=function(){
+    $$('.sm-chip',SM).forEach(function(c){var n=D.getElementById(c.getAttribute('data-id'));c.classList.toggle('on',!!n&&n.classList.contains('on'));c.classList.toggle('done',!!n&&n.classList.contains('done'));});
+    $$('[data-band]',SM).forEach(function(x){var n=D.getElementById(x.getAttribute('data-band'));x.classList.toggle('on',!!n&&n.classList.contains('on'));});
+    $$('[data-box]',SM).forEach(function(x){var n=D.getElementById(x.getAttribute('data-box'));x.classList.toggle('on',!!n&&n.classList.contains('on'));});
+    var on=$('.sm-chip.on,.sm-step.on',SM);if(on&&window.innerWidth<=640&&on.scrollIntoView){var rc=on.getBoundingClientRect();if(rc.top<70||rc.bottom>window.innerHeight-90)on.scrollIntoView({block:'center',behavior:'smooth'});}
+  };
+  if(window.MutationObserver)new MutationObserver(syncS).observe(SN,{attributes:true,subtree:true,attributeFilter:['class']});
+  syncS();
+}
+
+/* =====================================================================
+   PHONE ROUND-3 FLOWCHART (top-to-bottom cards) — mirrors simulator highlights
+   ===================================================================== */
+var FC=$('#flowchart');
+if(FC){
+  var fsc=FC.closest('.flow-scroll');fsc.classList.add('wide-only');makeZoom(fsc,860,FC);
+  var N=function(id){var e=D.getElementById(id);if(!e)return '';var c=e.cloneNode(true);c.removeAttribute('id');c.removeAttribute('style');
+        ['c12','c35','c3','c4','c5','span4','span2'].forEach(function(k){c.classList.remove(k);});c.setAttribute('data-src',id);return c.outerHTML;};
+  var A=function(id,cls){return '<div class="fm-a'+(cls?' '+cls:'')+'" data-src="'+id+'" aria-hidden="true"></div>';};
+  var f='<div class="flow-m">'+N('n-turn')+A('a-1')+N('n-choose')+
+    '<div class="fm-branch">'+A('a-k')+'<div class="fm-pair">'+N('n-keep')+A('a-k2','r')+N('n-end1')+'</div></div>'+
+    '<div class="fm-branch">'+A('a-s')+N('n-steal')+A('a-s2')+N('n-target')+A('a-t')+N('n-owner')+
+      '<div class="fm-pair">'+N('n-accept')+A('a-ac2','r')+N('n-swap')+'</div>'+
+      '<div class="fm-pair">'+N('n-counter')+A('a-co2','r')+N('n-cswap')+'</div>'+
+      '<div class="fm-pair">'+N('n-defend')+A('a-de2','r')+N('n-block')+'</div>'+
+      '<div class="fm-notes">'+N('n-locked')+N('n-spent')+'</div></div>'+
+    A('a-r2')+N('n-round2')+
+    '<button type="button" class="btn sm fm-full">'+tri({zh:'⤢ 查看完整流程图',en:'⤢ View the full chart',cx:'⤢ Look the whole flow chart'})+'</button></div>';
+  fsc.insertAdjacentHTML('afterend',f);
+  var FM=fsc.nextElementSibling;
+  $('.fm-full',FM).addEventListener('click',function(){openLB(FC,860,capFC());});
+  var syncF=function(){$$('[data-src]',FM).forEach(function(x){var n=D.getElementById(x.getAttribute('data-src'));x.classList.toggle('lit',!!n&&n.classList.contains('lit'));x.classList.toggle('bad',!!n&&n.classList.contains('bad'));});};
+  if(window.MutationObserver)new MutationObserver(syncF).observe(FC,{attributes:true,subtree:true,attributeFilter:['class']});
+  syncF();
+}
+
+/* ---------- gift tracker: labels so the all-gifts table can become cards on phones ---------- */
+var LG=$('#tkLedger');
+function labelLedger(){var ths=$$('thead th',LG).map(function(t){return t.innerHTML;});
+  $$('tbody tr',LG).forEach(function(tr){$$('td',tr).forEach(function(td,i){if(i===0||td.querySelector('.tk-lbl'))return;var s=D.createElement('span');s.className='tk-lbl';s.innerHTML=ths[i]||'';td.insertBefore(s,td.firstChild);});});}
+if(LG){labelLedger();if(window.MutationObserver)new MutationObserver(labelLedger).observe(LG,{childList:true});}
+
+/* ---------- timer: keep the phone screen awake while it runs ---------- */
+var TM=$('#timer'),wl=null;
+function wake(on){try{
+  if(on&&!wl&&navigator.wakeLock&&D.visibilityState==='visible'){navigator.wakeLock.request('screen').then(function(l){wl=l;l.addEventListener('release',function(){wl=null;});}).catch(function(){});}
+  else if(!on&&wl){wl.release();wl=null;}}catch(e){}}
+if(TM&&window.MutationObserver){new MutationObserver(function(){wake(TM.classList.contains('open')&&TM.classList.contains('running'));}).observe(TM,{attributes:true,attributeFilter:['class']});
+  D.addEventListener('visibilitychange',function(){if(D.visibilityState==='visible'&&TM.classList.contains('running'))wake(true);});}
 })();
 </script>
 </body>
